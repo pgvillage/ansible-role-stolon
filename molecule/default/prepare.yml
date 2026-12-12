@@ -6,7 +6,7 @@
 - name: Prepare
   hosts: all
   vars:
-    pgvillage_repo: https://repo.pgvillage.org/yum/v0.3.8
+    pgvillage_repo: https://repo.pgvillage.org/yum/stable
     pgdg_repo_rpm: >-
       https://download.postgresql.org/pub/repos/yum/reporpms/EL-{{ ansible_facts.distribution_major_version
       }}-{{ ansible_facts.architecture }}/pgdg-redhat-repo-latest.noarch.rpm

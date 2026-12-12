@@ -5,7 +5,7 @@
 - name: Prepare
   hosts: all
   vars:
-    pgvillage_repo: https://repo.pgvillage.org/apt/v0.0.5
+    pgvillage_repo: https://repo.pgvillage.org/apt/stable
     certdir: /var/lib/postgresql/certs
     clientdir: /var/lib/postgresql/.postgresql
   tasks:
