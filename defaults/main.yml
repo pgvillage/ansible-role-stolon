@@ -151,10 +151,10 @@ stolon_proxy_port: 25432
 stolon_data_dir: "/var/lib/pgsql/{{ stolon_pg_version }}/data"
 # Folder for the stolon custom config (cluster spec) files.
 stolon_config_dir: "/var/lib/pgsql/{{ stolon_pg_version }}/config"
-# Path of the stolon custom config (cluster spec) file.
+# Deprecated, will be removed in a later release: the role ignores stolon_custom_config_file and
+# stolon_custom_config_dir. It writes the cluster spec to stolon_config_dir/stolon_custom_config.yml (or
+# stolon_custom_config-<cluster>.yml with stolon_clusters), and warns when you set either of them to something else.
 stolon_custom_config_file: "{{ stolon_config_dir }}/stolon_custom_config.yml"
-# Folder of stolon_custom_config_file. Not used by the role anymore: it applies the cluster spec from the
-# custom_config file in stolon_config_dir.
 stolon_custom_config_dir: "{{ stolon_custom_config_file | dirname }}"
 # PostgreSQL WAL directory (STKEEPER_WAL_DIR / STKEEPER_PGWAL_DIR) (single cluster mode).
 # min_wal_size and max_wal_size are calculated per cluster from the size of the filesystem of its wal_dir.

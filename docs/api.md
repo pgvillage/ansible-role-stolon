@@ -127,8 +127,8 @@ Only the hosts that were notified are restarted. With `serial`, every batch rest
 | `stolon_proxy_port` | `25432` | Port the stolon proxy listens on (single cluster mode). |
 | `stolon_data_dir` | `/var/lib/pgsql/{{ stolon_pg_version }}/data` | Stolon data directory (`STKEEPER_DATA_DIR`). |
 | `stolon_config_dir` | `/var/lib/pgsql/{{ stolon_pg_version }}/config` | Folder for the stolon custom config (cluster spec) files. |
-| `stolon_custom_config_file` | `{{ stolon_config_dir }}/stolon_custom_config.yml` | Path of the stolon custom config (cluster spec) file. |
-| `stolon_custom_config_dir` | `{{ stolon_custom_config_file \| dirname }}` | Folder of `stolon_custom_config_file`. Not used by the role anymore: it applies the cluster spec from the custom_config file in `stolon_config_dir`. |
+| `stolon_custom_config_file` | `{{ stolon_config_dir }}/stolon_custom_config.yml` | Deprecated, ignored by the role, will be removed in a later release. The role warns when it's set to anything else. |
+| `stolon_custom_config_dir` | `{{ stolon_custom_config_file \| dirname }}` | Deprecated, ignored by the role, will be removed in a later release. The role warns when it's set to anything else. |
 | `stolon_wal_dir` | `{{ stolon_pg_datadir }}/pg_wal` | PostgreSQL WAL directory (`STKEEPER_WAL_DIR` / `STKEEPER_PGWAL_DIR`) in single cluster mode. |
 | `stolon_proxy_listen_address` | `{{ ansible_facts.default_ipv4.address }}` | Address the stolon proxy listens on (`STPROXY_LISTEN_ADDRESS`). |
 | `stolon_uid` | `inventory_hostname_short`, `-` replaced by `_`, lowercased | Unique id of the keeper (`STKEEPER_UID`). Must be unique within the cluster. |
