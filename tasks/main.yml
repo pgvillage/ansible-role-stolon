@@ -6,6 +6,17 @@
       - not stolon_multicluster or (stolon_clusters | length > 0)
       - stolon_multicluster or (stolon_sysconfig | length > 0)
 
+- name: Warn about the deprecated stolon_custom_config_file and stolon_custom_config_dir
+  ansible.builtin.debug:
+    msg: >-
+      DEPRECATED: stolon_custom_config_file ({{ stolon_custom_config_file }}) and stolon_custom_config_dir
+      ({{ stolon_custom_config_dir }}) are ignored, and will be removed in a later release. The role writes the cluster
+      spec to {{ stolon_config_dir }}/stolon_custom_config.yml (stolon_custom_config-<cluster>.yml with
+      stolon_clusters); set stolon_config_dir to change the folder, and remove both variables from your inventory.
+  when: >-
+    stolon_custom_config_file != stolon_config_dir ~ '/stolon_custom_config.yml'
+    or stolon_custom_config_dir != stolon_custom_config_file | dirname
+
 - name: Fix selinux
   ansible.builtin.include_tasks: "selinux.yml"
   when:
